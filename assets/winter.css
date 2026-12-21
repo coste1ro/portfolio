@@ -1,11 +1,11 @@
 .winter-lights{position:fixed;inset:0 0 auto;height:18px;width:100%;z-index:21;pointer-events:none;overflow:visible;}
 .winter-lights .wire{fill:none;stroke:#73736a;stroke-width:.7;}
 .winter-lights .socket{fill:#66665c;}
-.winter-lights .bulb{fill:currentColor;filter:drop-shadow(0 0 3px currentColor);animation:winter-glow 3.8s ease-in-out infinite alternate;}
+.winter-lights .bulb{fill:currentColor;filter:drop-shadow(0 0 3px currentColor);animation:winter-glow 3.2s ease-in-out infinite alternate;}
 .winter-lights .red{color:#ed8b79;animation-delay:-1.2s;}
 .winter-lights .gold{color:#f3d69b;animation-delay:-3.4s;}
 .winter-lights .green{color:#9ac7a4;animation-delay:-.4s;}
 .winter-lights .blue{color:#a6c7e7;animation-delay:-2.3s;}
 html.winter-hidden .winter-lights .bulb{animation-play-state:paused;}
-@keyframes winter-glow{from{opacity:.4;filter:drop-shadow(0 0 1px currentColor);}to{opacity:1;filter:drop-shadow(0 0 4px currentColor);}}
+@keyframes winter-glow{0%{opacity:.3;filter:drop-shadow(0 0 1px currentColor);}35%{opacity:.8;filter:drop-shadow(0 0 3px currentColor);}50%{opacity:.5;filter:drop-shadow(0 0 2px currentColor);}70%,100%{opacity:1;filter:drop-shadow(0 0 5px currentColor);}}
 @media(prefers-reduced-motion:reduce){.winter-lights .bulb{animation:none;opacity:.75;}}
