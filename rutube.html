@@ -26,142 +26,18 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/case.css">
 <style>
-  @font-face{font-family:'Onest';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
-  @font-face{font-family:'Onest';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-
-  *,*::before,*::after{box-sizing:border-box;}
-  html{background:#1b1b1a;scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
-  body{margin:0;background:transparent;color:#f4f4f2;font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;}
-  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.24 0 0 0 -0.12'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.8 0 0 0 0.4'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:240px 240px,240px 240px;}
-  a:focus-visible{outline:2px solid #f4f4f2;outline-offset:4px;border-radius:2px;}
-  .nw{white-space:nowrap;}
-  .ph{color:#8f8f8a;border-bottom:1px dashed #6a6a66;}
-
-  .close{position:fixed;top:20px;right:30px;z-index:10;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#f4f4f2;background:rgba(27,27,26,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(244,244,242,.16);transition:background .15s ease;}
-  .close:hover{background:rgba(70,70,68,.82);}
-  .close svg{display:block;width:18px;height:18px;}
-
-  .hero{padding:28px 30px 64px;}
-  .hero h1{font-weight:500;font-size:22px;line-height:1.2;margin:0 0 20px;padding-right:56px;}
-  .hero .ov{max-width:680px;}
-  .hero .meta-dl{margin-top:28px;}
-  .hero .figs{margin-top:28px;}
-  .hero p{font-size:18px;line-height:1.4;margin:0 0 18px;max-width:440px;}
-  .hero p:last-child{margin-bottom:0;}
-  .figs{display:flex;gap:40px;margin:0;}
-  .fig b{display:block;font-weight:500;font-size:22px;line-height:1.2;}
-  .fig span{font-size:15px;line-height:1.5;color:#8f8f8a;}
-  .hero .meta{font-size:15px;line-height:1.5;color:#8f8f8a;}
-
-  .cover{padding:0 30px 120px;}
-  .cover img{display:block;width:100%;height:auto;border-radius:10px;background:#161615;}
-
-  .sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:0 30px 120px;}
-  .sec.tight{padding-bottom:40px;}
-  .lab{font-weight:400;font-size:18px;line-height:1.4;color:#8f8f8a;margin:0;}
-  .txt{grid-column:2 / span 2;max-width:680px;}
-  .txt p{font-size:18px;line-height:1.4;margin:0 0 18px;}
-  .txt p:last-child{margin-bottom:0;}
-  .c2{grid-column:2;}
-  .c3{grid-column:3;}
-  .top{margin-top:28px;}
-  .sub{font-weight:500;font-size:18px;line-height:1.35;margin:0 0 6px;}
-  .kv{margin:0;}
-  .kv dt{font-size:15px;line-height:1.5;color:#8f8f8a;margin:18px 0 2px;}
-  .kv dd{margin:0;font-size:18px;line-height:1.4;}
-  .list{margin:0;padding:0;list-style:none;}
-  .list li{font-size:18px;line-height:1.4;padding:11px 0;}
-  .list li + li{border-top:1px solid rgba(244,244,242,.12);}
-  .list li:first-child{padding-top:0;}
-  .list li:last-child{padding-bottom:0;}
-  .logos{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin:28px 0 0;padding:0;list-style:none;}
-  .logos img{display:block;height:32px;width:auto;border-radius:6px;}
-  .quote{margin:0;}
-  .quote h3{font-weight:500;font-size:18px;line-height:1.35;margin:0 0 4px;}
-  .quote .t{font-size:15px;line-height:1.5;color:#8f8f8a;margin:0 0 14px;}
-  .quote blockquote{margin:0;font-size:17px;line-height:1.5;color:#d4d4cf;}
-  .wide{grid-column:1 / -1;margin:56px 0 0;}
-  .wide img{display:block;width:100%;height:auto;border-radius:10px;}
-
-  .pin{height:calc(var(--stage,100vh) + var(--pan,0px));margin-bottom:120px;}
-  .pin-stick{position:sticky;top:var(--top,0px);overflow:hidden;}
-  .track{--h:min(640px,calc(100vh - 150px));display:flex;align-items:flex-start;gap:24px;padding:0 30px;will-change:transform;}
-  .shot{flex:0 0 calc(var(--h) * var(--ar,1.40625));margin:0;}
-  .shot img{display:block;width:100%;height:auto;border-radius:10px;background:#161615;}
-  .shot figcaption{margin-top:16px;font-size:15px;line-height:1.4;color:#b8b8b3;}
-  .shot figcaption span{color:#8f8f8a;margin-right:8px;}
-
-  .note{font-size:18px;line-height:1.4;margin:0;}
-  .meta-dl{margin:0;}
-  .meta-dl div{display:flex;gap:16px;align-items:baseline;margin:0 0 6px;}
-  .meta-dl dt{font-size:15px;line-height:1.5;color:#8f8f8a;min-width:88px;}
-  .meta-dl dd{margin:0;font-size:15px;line-height:1.5;}
-  .pairs{grid-column:2 / span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;}
-  .pairs .h{font-size:15px;line-height:1.5;color:#8f8f8a;padding-bottom:12px;}
-  .pairs .c{font-size:18px;line-height:1.4;padding:16px 0;border-top:1px solid rgba(244,244,242,.12);}
-  .pairs .c.p{color:#b8b8b3;}
-  .shot figcaption b{font-weight:500;color:#f4f4f2;margin-right:0;}
-  .shot figcaption i{display:block;font-style:normal;color:#8f8f8a;margin-top:4px;max-width:680px;}
-
-  .more{padding:0 30px 100px;}
-  .more .lab{margin:0 0 28px;}
-  .more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px;}
-  .media{display:block;aspect-ratio:4 / 3;border-radius:10px;overflow:hidden;background:#161615;}
-  .media img{display:block;width:100%;height:100%;object-fit:cover;}
-  .cap{margin-top:18px;}
-  .tt{font-weight:500;font-size:22px;line-height:1.2;margin:0 0 6px;}
-  .tt a{color:inherit;text-decoration:none;}
-  .ds{font-size:16px;line-height:1.45;color:#b8b8b3;margin:0;max-width:440px;}
-
-  .foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:0 30px;padding:20px 0 24px;border-top:1px solid rgba(244,244,242,.12);font-size:16px;line-height:1.5;}
-  .foot span{color:#8f8f8a;}
-  .foot a{color:#f4f4f2;text-decoration:none;}
-  .foot a:hover{text-decoration:underline;text-underline-offset:3px;}
-
-  @media (max-width:900px){
-    .close{top:14px;right:20px;}
-    .hero,.sec,.more-grid,.foot{grid-template-columns:1fr;}
-    .hero{padding:72px 20px 40px;}
-    .hero h1{padding-right:0;}
-    .hero .meta-dl,.hero .figs{margin-top:24px;}
-    .cover{padding:0 20px 72px;}
-    .sec{gap:20px;padding:0 20px 72px;}
-    .sec.tight{padding-bottom:28px;}
-    .txt,.c2,.c3{grid-column:auto;}
-    .more{padding:0 20px 72px;}
-    .more-grid{gap:48px;}
-    .foot{margin:0 20px;padding:20px 0 24px;gap:12px;}
-    .pairs{grid-column:auto;grid-template-columns:1fr;}
-    .pairs .h{display:none;}
-    .pairs .c{padding:14px 0;}
-    .pairs .c.p{padding-bottom:4px;border-top:1px solid rgba(244,244,242,.12);}
-    .pairs .c.s{border-top:0;padding-top:0;}
-    .pairs .c.p::before,.pairs .c.s::before{display:block;font-size:15px;line-height:1.5;color:#8f8f8a;margin-bottom:2px;}
-    .pairs .c.p::before{content:"Проблема";}
-    .pairs .c.s::before{content:"Решение";}
-    .meta-dl dt{min-width:72px;}
-    .pin{height:auto;margin-bottom:72px;}
-    .pin-stick{position:static;height:auto;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#3a3a38 transparent;}
-    .track{padding:0 20px 20px;}
-    .shot{flex-basis:82vw;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
-    .close,.media img{transition:none;}
-    .pin{height:auto;margin-bottom:72px;}
-    .pin-stick{position:static;height:auto;overflow-x:auto;}
-    .track{padding-bottom:20px;}
-    .shot{flex-basis:min(900px,82vw);}
-  }
-  .txt a{color:#f4f4f2;text-decoration:underline;text-decoration-color:rgba(244,244,242,.4);text-underline-offset:3px;transition:text-decoration-color .15s ease;}
-  .txt a:hover{text-decoration-color:#f4f4f2;}
-  .txt .list + p{margin-top:24px;}
-  #details{scroll-margin-top:50vh;}
+.txt a{color:#f4f4f2;text-decoration:underline;text-decoration-color:rgba(244,244,242,.4);text-underline-offset:3px;transition:text-decoration-color .15s ease;}
+.txt a:hover{text-decoration-color:#f4f4f2;}
+.txt .list + p{margin-top:24px;}
+#details{scroll-margin-top:50vh;}
 </style>
 <link rel="stylesheet" href="assets/winter.css">
 <script defer src="assets/vendor/falling-snow-1.0.0.js"></script>
 <script defer src="assets/winter.js"></script>
+<script defer src="assets/gallery.js"></script>
 <script defer src="assets/case-tilt.js"></script>
 </head>
 <body>
@@ -240,13 +116,13 @@
 <div class="pin" role="group" aria-label="Экраны флоу">
   <div class="pin-stick">
     <div class="track">
-      <figure class="shot"><picture><source srcset="projects/rutube/ui-01.webp" type="image/webp"><img src="projects/rutube/ui-01.png" alt="Просмотр без подписки" width="1440" height="1024"></picture><figcaption><span>1</span>Просмотр без подписки</figcaption></figure>
-      <figure class="shot"><picture><source srcset="projects/rutube/ui-02.webp" type="image/webp"><img src="projects/rutube/ui-02.png" alt="Выбор тарифа" width="1440" height="1024"></picture><figcaption><span>2</span>Выбор тарифа</figcaption></figure>
-      <figure class="shot"><picture><source srcset="projects/rutube/ui-03.webp" type="image/webp"><img src="projects/rutube/ui-03.png" alt="Оплата" width="1440" height="1024"></picture><figcaption><span>3</span>Оплата</figcaption></figure>
-      <figure class="shot"><picture><source srcset="projects/rutube/ui-04.webp" type="image/webp"><img src="projects/rutube/ui-04.png" alt="Успешная оплата" width="1440" height="1024"></picture><figcaption><span>4</span>Успешная оплата</figcaption></figure>
-      <figure class="shot"><picture><source srcset="projects/rutube/ui-05.webp" type="image/webp"><img src="projects/rutube/ui-05.png" alt="Ошибка оплаты" width="1440" height="1024"></picture><figcaption><span>5</span>Ошибка оплаты</figcaption></figure>
-      <figure class="shot"><picture><source srcset="projects/rutube/ui-06.webp" type="image/webp"><img src="projects/rutube/ui-06.png" alt="Просмотр с подпиской" width="1440" height="1024"></picture><figcaption><span>6</span>Просмотр с подпиской</figcaption></figure>
-      <figure class="shot"><picture><source srcset="projects/rutube/ui-07.webp" type="image/webp"><img src="projects/rutube/ui-07.png" alt="Управление подпиской" width="1440" height="1024"></picture><figcaption><span>7</span>Управление подпиской</figcaption></figure>
+      <figure class="shot"><picture><source srcset="projects/rutube/ui-01.webp" type="image/webp"><img src="projects/rutube/ui-01.png" alt="Просмотр без подписки" width="1440" height="1024" loading="lazy"></picture><figcaption><span>1</span>Просмотр без подписки</figcaption></figure>
+      <figure class="shot"><picture><source srcset="projects/rutube/ui-02.webp" type="image/webp"><img src="projects/rutube/ui-02.png" alt="Выбор тарифа" width="1440" height="1024" loading="lazy"></picture><figcaption><span>2</span>Выбор тарифа</figcaption></figure>
+      <figure class="shot"><picture><source srcset="projects/rutube/ui-03.webp" type="image/webp"><img src="projects/rutube/ui-03.png" alt="Оплата" width="1440" height="1024" loading="lazy"></picture><figcaption><span>3</span>Оплата</figcaption></figure>
+      <figure class="shot"><picture><source srcset="projects/rutube/ui-04.webp" type="image/webp"><img src="projects/rutube/ui-04.png" alt="Успешная оплата" width="1440" height="1024" loading="lazy"></picture><figcaption><span>4</span>Успешная оплата</figcaption></figure>
+      <figure class="shot"><picture><source srcset="projects/rutube/ui-05.webp" type="image/webp"><img src="projects/rutube/ui-05.png" alt="Ошибка оплаты" width="1440" height="1024" loading="lazy"></picture><figcaption><span>5</span>Ошибка оплаты</figcaption></figure>
+      <figure class="shot"><picture><source srcset="projects/rutube/ui-06.webp" type="image/webp"><img src="projects/rutube/ui-06.png" alt="Просмотр с подпиской" width="1440" height="1024" loading="lazy"></picture><figcaption><span>6</span>Просмотр с подпиской</figcaption></figure>
+      <figure class="shot"><picture><source srcset="projects/rutube/ui-07.webp" type="image/webp"><img src="projects/rutube/ui-07.png" alt="Управление подпиской" width="1440" height="1024" loading="lazy"></picture><figcaption><span>7</span>Управление подпиской</figcaption></figure>
       <figure class="shot" style="--ar:2.27694"><picture><source srcset="projects/rutube/ui-kit.webp" type="image/webp"><img src="projects/rutube/ui-kit.png" alt="UI kit и система токенов" width="1669" height="733" loading="lazy"></picture><figcaption><span>8</span>UI kit и система токенов</figcaption></figure>
     </div>
   </div>
@@ -299,41 +175,6 @@
   <div><a href="Andrey_Beregovoy_CV.pdf" download="Andrey_Beregovoy_CV.pdf">Скачать резюме</a></div>
 </footer>
 
-<script>
-  (function () {
-    var pin = document.querySelector('.pin');
-    if (!pin) return;
-    var stick = pin.querySelector('.pin-stick'), track = pin.querySelector('.track');
-    var off = matchMedia('(max-width: 900px), (prefers-reduced-motion: reduce)');
-    var pan = 0, top = 0;
-    function update() {
-      if (off.matches) return;
-      var x = Math.min(Math.max(top - pin.getBoundingClientRect().top, 0), pan);
-      track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
-    }
-    function measure() {
-      if (off.matches) {
-        pin.style.removeProperty('--stage');
-        pin.style.removeProperty('--pan');
-        stick.style.removeProperty('top');
-        track.style.transform = '';
-        return;
-      }
-      var h = stick.offsetHeight;
-      top = Math.max(16, Math.round((innerHeight - h) / 2));
-      pan = Math.max(0, track.scrollWidth - stick.clientWidth);
-      pin.style.setProperty('--stage', h + 'px');
-      pin.style.setProperty('--pan', pan + 'px');
-      stick.style.top = top + 'px';
-      update();
-    }
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', measure);
-    addEventListener('load', measure);
-    off.addEventListener('change', measure);
-    measure();
-  })();
-</script>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>

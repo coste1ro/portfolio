@@ -20,7 +20,7 @@ Personal portfolio site for Andrey Beregovoy (product designer). Static HTML pag
 
 ## Tech stack
 
-- Pure HTML + CSS + vanilla JS, all inline in each `.html` file — no shared JS/CSS files, so a fix usually needs to be applied per page (five Russian pages share the same base CSS)
+- Pure HTML + CSS + vanilla JS, no build step. Shared styles: `assets/site.css` (fonts, theme, case cards, footer), `assets/home.css` (main page), `assets/case.css` (case pages). Page-specific case additions remain inline. The six pinned galleries share `assets/gallery.js`; card tilt and seasonal effects use their own files in `assets/`. Keep shared fixes in these files rather than duplicating them in HTML.
 - No Tailwind, no Google Fonts: Onest is self-hosted via `@font-face` with `unicode-range`
 - Hosted on Vercel, domain `beregovoy.design` — auto-deploys on push to `main`; other branches get a preview deploy. `vercel.json` sets `cleanUrls: true` (the site serves `/rutube`, internal links still use the `.html` filename) and the `/cases` → `/#cases` redirect
 
@@ -47,7 +47,7 @@ No build/lint/test tooling exists in this repo. To preview changes, open the `.h
 
 ## Case pages
 
-All five cases share one template (duplicated inline), grounded in a Foliobin analysis of 47 Russian portfolios (149 case pages): peers use one skeleton for every case, a case page is about 4-8k characters (median ~5k; in the 3-5 year band median ~6k, p90 ~8.7k), the result sits high or in the title, role/team is stated once, rejected options appear as a short chain, and heavy material goes to a link or a second page rather than being hidden. Sections, always in this order:
+Case pages share a template and `assets/case.css`, grounded in a Foliobin analysis of 47 Russian portfolios (149 case pages): peers use one skeleton for every case, a case page is about 4-8k characters (median ~5k; in the 3-5 year band median ~6k, p90 ~8.7k), the result sits high or in the title, role/team is stated once, rejected options appear as a short chain, and heavy material goes to a link or a second page rather than being hidden. Sections, always in this order:
 
 1. Close button (fixed, top-right, returns to `index.html#cases`; on `vow-process.html` it returns to `vow.html`); no menu and no name on case pages
 2. Hero as a plain vertical stack: title (22px, one line), lede, `Роль` / `Команда` (or `Контекст`, `Статус`), two key figures
