@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1b1b1a">
+<meta name="color-scheme" content="dark">
+<title>tratto: сайт импорта автомобилей — Андрей Береговой</title>
+<meta name="description" content="Пет-проект в паре с ИИ-агентом: адаптивный сайт импорта автомобилей на Astro. Каталог, сравнение двух моделей, стоимость до города и пошаговый подбор.">
+<meta name="author" content="Андрей Береговой">
+<link rel="canonical" href="https://www.beregovoy.design/tratto">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Андрей Береговой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="tratto: сайт импорта автомобилей — Андрей Береговой">
+<meta property="og:description" content="Пет-проект в паре с ИИ-агентом: адаптивный сайт импорта автомобилей на Astro. Каталог, сравнение двух моделей, стоимость до города и пошаговый подбор.">
+<meta property="og:url" content="https://www.beregovoy.design/tratto">
+<meta property="og:image" content="https://www.beregovoy.design/projects/tratto/hero-wide.jpg">
+<meta property="og:image:width" content="2760">
+<meta property="og:image:height" content="1380">
+<meta property="og:image:alt" content="tratto: сайт импорта автомобилей — Андрей Береговой">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="tratto: сайт импорта автомобилей — Андрей Береговой">
+<meta name="twitter:description" content="Пет-проект в паре с ИИ-агентом: адаптивный сайт импорта автомобилей на Astro. Каталог, сравнение двух моделей, стоимость до города и пошаговый подбор.">
+<meta name="twitter:image" content="https://www.beregovoy.design/projects/tratto/hero-wide.jpg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  @font-face{font-family:'Onest';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+  @font-face{font-family:'Onest';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{background:#1b1b1a;scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{margin:0;background:transparent;color:#f4f4f2;font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.24 0 0 0 -0.12'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.8 0 0 0 0.4'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:240px 240px,240px 240px;}
+  a:focus-visible{outline:2px solid #f4f4f2;outline-offset:4px;border-radius:2px;}
+  .nw{white-space:nowrap;}
+  .ph{color:#8f8f8a;border-bottom:1px dashed #6a6a66;}
+
+  .close{position:fixed;top:20px;right:30px;z-index:10;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#f4f4f2;background:rgba(27,27,26,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(244,244,242,.16);transition:background .15s ease;}
+  .close:hover{background:rgba(70,70,68,.82);}
+  .close svg{display:block;width:18px;height:18px;}
+
+  .hero{padding:28px 30px 64px;}
+  .hero h1{font-weight:500;font-size:22px;line-height:1.2;margin:0 0 20px;padding-right:56px;}
+  .hero .ov{max-width:680px;}
+  .hero .meta-dl{margin-top:28px;}
+  .hero .figs{margin-top:28px;}
+  .hero p{font-size:18px;line-height:1.4;margin:0 0 18px;max-width:440px;}
+  .hero p:last-child{margin-bottom:0;}
+  .figs{display:flex;gap:40px;margin:0;}
+  .fig b{display:block;font-weight:500;font-size:22px;line-height:1.2;}
+  .fig span{font-size:15px;line-height:1.5;color:#8f8f8a;}
+  .hero .meta{font-size:15px;line-height:1.5;color:#8f8f8a;}
+
+  .cover{padding:0 30px 120px;}
+  .cover img{display:block;width:100%;height:auto;border-radius:10px;background:#161615;}
+
+  .sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:0 30px 120px;}
+  .sec.tight{padding-bottom:40px;}
+  .lab{font-weight:400;font-size:18px;line-height:1.4;color:#8f8f8a;margin:0;}
+  .txt{grid-column:2 / span 2;max-width:680px;}
+  .txt p{font-size:18px;line-height:1.4;margin:0 0 18px;}
+  .txt p:last-child{margin-bottom:0;}
+  .c2{grid-column:2;}
+  .c3{grid-column:3;}
+  .top{margin-top:28px;}
+  .sub{font-weight:500;font-size:18px;line-height:1.35;margin:0 0 6px;}
+  .kv{margin:0;}
+  .kv dt{font-size:15px;line-height:1.5;color:#8f8f8a;margin:18px 0 2px;}
+  .kv dd{margin:0;font-size:18px;line-height:1.4;}
+  .list{margin:0;padding:0;list-style:none;}
+  .list li{font-size:18px;line-height:1.4;padding:11px 0;}
+  .list li + li{border-top:1px solid rgba(244,244,242,.12);}
+  .list li:first-child{padding-top:0;}
+  .list li:last-child{padding-bottom:0;}
+  .logos{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin:28px 0 0;padding:0;list-style:none;}
+  .logos img{display:block;height:32px;width:auto;border-radius:6px;}
+  .quote{margin:0;}
+  .quote h3{font-weight:500;font-size:18px;line-height:1.35;margin:0 0 4px;}
+  .quote .t{font-size:15px;line-height:1.5;color:#8f8f8a;margin:0 0 14px;}
+  .quote blockquote{margin:0;font-size:17px;line-height:1.5;color:#d4d4cf;}
+  .wide{grid-column:1 / -1;margin:56px 0 0;}
+  .wide img{display:block;width:100%;height:auto;border-radius:10px;}
+
+  .pin{height:calc(var(--stage,100vh) + var(--pan,0px));margin-bottom:120px;}
+  .pin-stick{position:sticky;top:var(--top,0px);overflow:hidden;}
+  .track{--h:min(640px,calc(100vh - 150px));display:flex;align-items:flex-start;gap:24px;padding:0 30px;will-change:transform;}
+  .shot{flex:0 0 calc(var(--h) * var(--ar,1.40625));margin:0;}
+  .shot img{display:block;width:100%;height:auto;border-radius:10px;background:#161615;}
+  .shot figcaption{margin-top:16px;font-size:15px;line-height:1.4;color:#b8b8b3;}
+  .shot figcaption span{color:#8f8f8a;margin-right:8px;}
+
+  .note{font-size:18px;line-height:1.4;margin:0;}
+  .meta-dl{margin:0;}
+  .meta-dl div{display:flex;gap:16px;align-items:baseline;margin:0 0 6px;}
+  .meta-dl dt{font-size:15px;line-height:1.5;color:#8f8f8a;min-width:88px;}
+  .meta-dl dd{margin:0;font-size:15px;line-height:1.5;}
+  .pairs{grid-column:2 / span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;}
+  .pairs .h{font-size:15px;line-height:1.5;color:#8f8f8a;padding-bottom:12px;}
+  .pairs .c{font-size:18px;line-height:1.4;padding:16px 0;border-top:1px solid rgba(244,244,242,.12);}
+  .pairs .c.p{color:#b8b8b3;}
+  .shot figcaption b{font-weight:500;color:#f4f4f2;margin-right:0;}
+  .shot figcaption i{display:block;font-style:normal;color:#8f8f8a;margin-top:4px;max-width:680px;}
+
+  .more{padding:0 30px 100px;}
+  .more .lab{margin:0 0 28px;}
+  .more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px;}
+  .media{display:block;aspect-ratio:4 / 3;border-radius:10px;overflow:hidden;background:#161615;}
+  .media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+  .media:hover img{transform:scale(1.03);}
+  .cap{margin-top:18px;}
+  .tt{font-weight:500;font-size:22px;line-height:1.2;margin:0 0 6px;}
+  .tt a{color:inherit;text-decoration:none;}
+  .ds{font-size:16px;line-height:1.45;color:#b8b8b3;margin:0;max-width:440px;}
+
+  .foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:0 30px;padding:20px 0 24px;border-top:1px solid rgba(244,244,242,.12);font-size:16px;line-height:1.5;}
+  .foot span{color:#8f8f8a;}
+  .foot a{color:#f4f4f2;text-decoration:none;}
+  .foot a:hover{text-decoration:underline;text-underline-offset:3px;}
+
+  @media (max-width:900px){
+    .close{top:14px;right:20px;}
+    .hero,.sec,.more-grid,.foot{grid-template-columns:1fr;}
+    .hero{padding:72px 20px 40px;}
+    .hero h1{padding-right:0;}
+    .hero .meta-dl,.hero .figs{margin-top:24px;}
+    .cover{padding:0 20px 72px;}
+    .sec{gap:20px;padding:0 20px 72px;}
+    .sec.tight{padding-bottom:28px;}
+    .txt,.c2,.c3{grid-column:auto;}
+    .more{padding:0 20px 72px;}
+    .more-grid{gap:48px;}
+    .foot{margin:0 20px;padding:20px 0 24px;gap:12px;}
+    .pairs{grid-column:auto;grid-template-columns:1fr;}
+    .pairs .h{display:none;}
+    .pairs .c{padding:14px 0;}
+    .pairs .c.p{padding-bottom:4px;border-top:1px solid rgba(244,244,242,.12);}
+    .pairs .c.s{border-top:0;padding-top:0;}
+    .pairs .c.p::before,.pairs .c.s::before{display:block;font-size:15px;line-height:1.5;color:#8f8f8a;margin-bottom:2px;}
+    .pairs .c.p::before{content:"Проблема";}
+    .pairs .c.s::before{content:"Решение";}
+    .meta-dl dt{min-width:72px;}
+    .pin{height:auto;margin-bottom:72px;}
+    .pin-stick{position:static;height:auto;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#3a3a38 transparent;}
+    .track{padding:0 20px 20px;}
+    .shot{flex-basis:82vw;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .close,.media img{transition:none;}
+    .pin{height:auto;margin-bottom:72px;}
+    .pin-stick{position:static;height:auto;overflow-x:auto;}
+    .track{padding-bottom:20px;}
+    .shot{flex-basis:min(900px,82vw);}
+  }
+  .txt a{color:#f4f4f2;text-decoration:underline;text-decoration-color:rgba(244,244,242,.4);text-underline-offset:3px;transition:text-decoration-color .15s ease;}
+  .txt a:hover{text-decoration-color:#f4f4f2;}
+  .txt .list + p{margin-top:24px;}
+  #details{scroll-margin-top:50vh;}
+</style>
+<link rel="stylesheet" href="assets/winter.css">
+<script defer src="assets/vendor/falling-snow-1.0.0.js"></script>
+<script defer src="assets/winter.js"></script>
+</head>
+<body>
+<a class="close" href="index.html#cases" aria-label="Закрыть кейс"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></a>
+
+<header class="hero">
+  <h1>tratto: сайт импорта автомобилей</h1>
+  <p class="ov">Пет-проект сервиса подбора и&nbsp;импорта премиальных автомобилей. В&nbsp;паре с&nbsp;<span class="nw">ИИ-агентом</span> прошёл путь от&nbsp;учебных вводных до&nbsp;адаптивного сайта с&nbsp;каталогом, сравнением и&nbsp;пошаговым подбором.</p>
+  <dl class="meta-dl">
+    <div><dt>Роль</dt><dd>дизайнер, работа в&nbsp;паре с&nbsp;<span class="nw">ИИ-агентом</span></dd></div>
+    <div><dt>Контекст</dt><dd>пет-проект, вымышленный бренд и&nbsp;демонстрационные данные</dd></div>
+    <div><dt>Сборка</dt><dd>Astro, CSS, JavaScript; код и&nbsp;изображения созданы с&nbsp;ИИ</dd></div>
+  </dl>
+  <div class="figs">
+    <div class="fig"><b>3</b><span>основные страницы: главная, каталог, сравнение</span></div>
+    <div class="fig"><b>2</b><span>входа в&nbsp;подбор: известная модель или задача</span></div>
+  </div>
+</header>
+<main>
+<div class="cover"><picture><source srcset="projects/tratto/hero-wide.webp" type="image/webp"><img src="projects/tratto/hero-wide.jpg" alt="Главная tratto на компьютере и телефоне" width="2760" height="1380"></picture></div>
+<section class="sec" id="spine">
+  <h2 class="lab">Задача и решение</h2>
+  <div class="pairs">
+    <div class="h">Задача</div><div class="h">Решение</div>
+    <div class="c p">Объяснить сервис человеку, который впервые рассматривает импорт автомобиля.</div>
+    <div class="c s">Главная последовательно раскрывает направление сервиса, страны покупки, этапы, расходы и&nbsp;переход к&nbsp;подбору.</div>
+    <div class="c p">Показать ориентир всей покупки с&nbsp;учётом города выдачи.</div>
+    <div class="c s">Рядом с&nbsp;диапазоном цены доступны состав расходов, выбор города и&nbsp;отдельная опция страхования перевозки.</div>
+    <div class="c p">Помочь выбрать между несколькими автомобилями.</div>
+    <div class="c s">Каталог с&nbsp;фильтрами и&nbsp;сравнение двух моделей по&nbsp;одинаковым параметрам, с&nbsp;режимом «Только различия».</div>
+    <div class="c p">Дать начать подбор человеку, который ещё не&nbsp;определился с&nbsp;моделью.</div>
+    <div class="c s">Две ветки формы: выбрать автомобиль или описать задачу. Затем указать бюджет всей покупки, город и&nbsp;канал связи.</div>
+  </div>
+</section>
+<section class="sec" id="result">
+  <h2 class="lab">Результат</h2>
+  <div class="txt">
+    <p>Получился работающий адаптивный сайт на&nbsp;Astro. В&nbsp;каталоге десять демонстрационных моделей; можно фильтровать автомобили, открыть подробности, добавить две машины в&nbsp;сравнение и&nbsp;перейти к&nbsp;подбору выбранной модели.</p>
+    <p>Расчёт показывает диапазон до&nbsp;одного из&nbsp;шести городов. При смене города меняется стоимость внутренней доставки; страхование добавляется отдельно. В&nbsp;форме работают обе ветки подбора, переходы назад и&nbsp;проверка контактных полей.</p>
+    <p>Результат проекта&nbsp;— интерфейс и&nbsp;его реализация. Бренд, исходные бизнес-данные, автомобили и&nbsp;цены относятся к&nbsp;учебному сценарию. Форма демонстрирует путь обращения и&nbsp;не&nbsp;отправляет данные; влияние сайта на&nbsp;заявки и&nbsp;продажи не&nbsp;измерялось.</p>
+  </div>
+</section>
+<section class="sec" id="process">
+  <h2 class="lab">Как работал</h2>
+  <div class="txt">
+    <ul class="list">
+      <li>Работал параллельно с&nbsp;<span class="nw">ИИ-агентом</span>: обсуждал предложения, выбирал направление и&nbsp;уточнял результат по&nbsp;ходу сборки. Сайт, тексты и&nbsp;визуальные материалы создавались с&nbsp;помощью ИИ. Этот формат позволял сразу смотреть, как решения работают в&nbsp;браузере.</li>
+      <li>Учебные вводные помогли сформировать задачу: премиальный сервис с&nbsp;подбором под человека. В&nbsp;материалах проекта разобраны открытые сайты конкурентов и&nbsp;сформулированы гипотезы о&nbsp;понятности цены, сравнении и&nbsp;контексте обращения. Эти гипотезы ещё требуют проверки с&nbsp;пользователями.</li>
+      <li>Состав первой версии ограничили главной, каталогом, сравнением и&nbsp;подбором. Онлайн-оплата, бронирование, личный кабинет и&nbsp;интеграции остались за&nbsp;пределами прототипа. Для стоимости использовали заранее подготовленные демонстрационные оценки.</li>
+      <li>Для визуального направления выбрали светлую основу, крупную типографику и&nbsp;модульные секции. Серию изображений автомобилей согласовывали по&nbsp;сценарию страницы: движение на&nbsp;первом экране, передача ключа в&nbsp;манифесте, автомобиль рядом с&nbsp;формой подбора.</li>
+      <li>В&nbsp;процессе уточнили механику сравнения и&nbsp;формы. Сравнение оставили для двух моделей, а&nbsp;подбор разделили на&nbsp;ветки «Знаю модель» и&nbsp;«Помогите выбрать». Бюджет относится ко&nbsp;всей покупке, выбранная модель передаётся в&nbsp;форму.</li>
+      <li>Готовую версию перенесли на&nbsp;Astro: общие элементы и&nbsp;секции стали компонентами, изображения проходят сборку. На&nbsp;главной добавили появление карточек и&nbsp;линию этапов по&nbsp;прокрутке. Для настройки уменьшенного движения предусмотрено спокойное отображение.</li>
+    </ul>
+  </div>
+</section>
+<section class="sec tight" id="screens">
+  <h2 class="lab">Экраны</h2>
+  <div class="txt"><p>Главная, каталог, сравнение, состав стоимости и&nbsp;подбор по&nbsp;задаче. На&nbsp;снимках показана текущая рабочая версия с&nbsp;демонстрационными данными.</p></div>
+</section>
+<div class="pin" role="group" aria-label="Экраны сайта tratto">
+  <div class="pin-stick"><div class="track"><figure class="shot" style="--ar:1.440000"><picture><source srcset="projects/tratto/home.webp" type="image/webp"><img src="projects/tratto/home.jpg" alt="Главная: позиционирование и визуальное направление" width="1440" height="1000" loading="lazy"></picture><figcaption><span>1</span>Главная: позиционирование и визуальное направление</figcaption></figure>
+<figure class="shot" style="--ar:1.440000"><picture><source srcset="projects/tratto/catalog.webp" type="image/webp"><img src="projects/tratto/catalog.jpg" alt="Каталог с фильтрами и ценой до выбранного города" width="1440" height="1000" loading="lazy"></picture><figcaption><span>2</span>Каталог с фильтрами и ценой до выбранного города</figcaption></figure>
+<figure class="shot" style="--ar:1.440000"><picture><source srcset="projects/tratto/compare.webp" type="image/webp"><img src="projects/tratto/compare.jpg" alt="Сравнение двух моделей" width="1440" height="1000" loading="lazy"></picture><figcaption><span>3</span>Сравнение двух моделей</figcaption></figure>
+<figure class="shot" style="--ar:1.440000"><picture><source srcset="projects/tratto/estimate.webp" type="image/webp"><img src="projects/tratto/estimate.jpg" alt="Диапазон стоимости и состав расходов" width="1440" height="1000" loading="lazy"></picture><figcaption><span>4</span>Диапазон стоимости и состав расходов</figcaption></figure>
+<figure class="shot" style="--ar:1.440000"><picture><source srcset="projects/tratto/request.webp" type="image/webp"><img src="projects/tratto/request.jpg" alt="Подбор: ветка «Помогите выбрать»" width="1440" height="1000" loading="lazy"></picture><figcaption><span>5</span>Подбор: ветка «Помогите выбрать»</figcaption></figure>
+<figure class="shot" style="--ar:0.462085"><picture><source srcset="projects/tratto/mobile.webp" type="image/webp"><img src="projects/tratto/mobile.jpg" alt="Главная на телефоне" width="390" height="844" loading="lazy"></picture><figcaption><span>6</span>Главная на телефоне</figcaption></figure></div></div>
+</div>
+<section class="sec" id="role">
+  <h2 class="lab">Моя роль</h2>
+  <div class="txt">
+    <p>Вёл пет-проект в&nbsp;паре с&nbsp;<span class="nw">ИИ-агентом</span>: участвовал в&nbsp;обсуждении структуры, визуального направления и&nbsp;сценариев, выбирал варианты и&nbsp;давал обратную связь по&nbsp;результату. Дизайн и&nbsp;реализация развивались вместе в&nbsp;рабочем сайте.</p>
+    <p>Отдельные итерации посвятили серии изображений, читаемости текста поверх фотографий, поведению формы и&nbsp;анимации. ИИ участвовал во&nbsp;всём процессе, включая создание кода и&nbsp;иллюстраций.</p>
+  </div>
+</section>
+<section class="sec" id="next">
+  <h2 class="lab">Что дальше</h2>
+  <div class="txt">
+    <p>Проверить основные сценарии с&nbsp;пользователями: могут&nbsp;ли они объяснить состав цены, сравнить две модели и&nbsp;пройти подбор. Особенно важно понять, воспринимается&nbsp;ли диапазон как ориентир и&nbsp;заметно&nbsp;ли изменение суммы при выборе города.</p>
+    <p>Для превращения концепта в&nbsp;сервис понадобятся реальные предложения и&nbsp;условия, актуализация данных, подключение обращений и&nbsp;проверка документов. Сейчас проект показывает работу интерфейса на&nbsp;учебном материале.</p>
+  </div>
+</section>
+<section class="more" aria-labelledby="more-h">
+  <h2 class="lab" id="more-h">Ещё кейсы</h2>
+  <div class="more-grid">
+    <article>
+      <a class="media" href="vow.html" aria-label="Vow: приложение для тех, кто бросает никотин"><picture><source srcset="projects/covers/vow.webp" type="image/webp"><img src="projects/covers/vow.jpg" alt="" width="1600" height="1200" loading="lazy"></picture></a>
+      <div class="cap">
+        <h3 class="tt"><a href="vow.html">Vow: приложение для тех, кто бросает никотин</a></h3>
+        <p class="ds">Личный проект от&nbsp;идеи до&nbsp;рабочего приложения: тихий счётчик без&nbsp;никотина, четыре виджета и&nbsp;«переждать тягу». Пока только на&nbsp;моём iPhone.</p>
+      </div>
+    </article>
+    <article>
+      <a class="media" href="rutube.html" aria-label="Редизайн оформления подписки"><picture><source srcset="projects/covers/subscription.webp" type="image/webp"><img src="projects/covers/subscription.jpg" alt="" width="1600" height="1200"></picture></a>
+      <div class="cap">
+        <h3 class="tt"><a href="rutube.html">Редизайн оформления подписки</a></h3>
+        <p class="ds">Учебный проект: редизайн подписки, где тарифы описаны неявно, а&nbsp;автопродление спрятано. Тест на&nbsp;трёх респондентах: SUS 91.7, SEQ 6.3.</p>
+      </div>
+    </article>
+    <article>
+      <a class="media" href="auditors_monitoring.html" aria-label="Мониторинг аудиторов"><picture><source srcset="projects/covers/auditors.webp" type="image/webp"><img src="projects/covers/auditors.jpg" alt="" width="1600" height="1200"></picture></a>
+      <div class="cap">
+        <h3 class="tt"><a href="auditors_monitoring.html">Мониторинг аудиторов</a></h3>
+        <p class="ds">Карта и&nbsp;статусы аудиторов в&nbsp;40+ регионах. По&nbsp;отзывам менеджеров, уточняющие звонки больше не&nbsp;нужны.</p>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Андрей Береговой</span>
+  <div class="foot-links"><a href="https://t.me/sa1nteau">Телеграм</a><span aria-hidden="true">&nbsp;·&nbsp;</span><a href="mailto:beregovoy.designs@gmail.com">Почта</a></div>
+  <div><a href="Andrey_Beregovoy_CV.pdf" download="Andrey_Beregovoy_CV.pdf">Скачать резюме</a></div>
+</footer>
+
+<script>
+  (function () {
+    var pin = document.querySelector('.pin');
+    if (!pin) return;
+    var stick = pin.querySelector('.pin-stick'), track = pin.querySelector('.track');
+    var off = matchMedia('(max-width: 900px), (prefers-reduced-motion: reduce)');
+    var pan = 0, top = 0;
+    function update() {
+      if (off.matches) return;
+      var x = Math.min(Math.max(top - pin.getBoundingClientRect().top, 0), pan);
+      track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+    }
+    function measure() {
+      if (off.matches) {
+        pin.style.removeProperty('--stage');
+        pin.style.removeProperty('--pan');
+        stick.style.removeProperty('top');
+        track.style.transform = '';
+        return;
+      }
+      var h = stick.offsetHeight;
+      top = Math.max(16, Math.round((innerHeight - h) / 2));
+      pan = Math.max(0, track.scrollWidth - stick.clientWidth);
+      pin.style.setProperty('--stage', h + 'px');
+      pin.style.setProperty('--pan', pan + 'px');
+      stick.style.top = top + 'px';
+      update();
+    }
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', measure);
+    addEventListener('load', measure);
+    off.addEventListener('change', measure);
+    measure();
+  })();
+</script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
